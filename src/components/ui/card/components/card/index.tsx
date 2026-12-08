@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import type { ReactNode } from 'react'
 
 const Overlay = styled.div`
   position: fixed;
@@ -36,7 +37,12 @@ const CardContainer = styled.div`
   border: 1px solid var(--card-border-color);
 `;
 
-export function CardOpenComponent({ onFechar, children =<h1>Olá</h1> }) {
+type CardOpenComponentProps = {
+  onFechar: () => void;
+  children?: ReactNode;
+};
+
+export function CardOpenComponent({ onFechar, children = <h1>Olá</h1> }: CardOpenComponentProps) {
   return (
     <Overlay onClick={onFechar}>
       <CardContainer onClick={(e) => e.stopPropagation()}>

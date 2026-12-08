@@ -1,6 +1,6 @@
 import styles from  "./styles/styles.module.css"
 import icon from "../../../../public/cs.png"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { CardOpenComponent } from "./components/card/index";
 type Props = {
     imgUrl: string;
@@ -50,7 +50,7 @@ export function Card({imgUrl, title, desc, itens, check, demoUrl, codeurl, cs} :
                 </div>
             </div>
 
-            {card && <CardOpenComponent />}
+            {card && <CardOpenComponent onFechar={() => setOpencard(false)} />}
         </div>
     )
 }
