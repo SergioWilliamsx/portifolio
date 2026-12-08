@@ -4,6 +4,13 @@ import { FaLocationDot } from "react-icons/fa6";
 import { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { dict, type Lang } from "../../../i18n/index.ts"
+const token = import.meta.env.TOKEN
+
+const headers = {
+  "Accept": "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28",
+  ...(token && { "Authorization": `Bearer ${token}` }) // Só adiciona se tiver token
+};
 
 type GithubApiUser = {
   login: string;
@@ -28,9 +35,11 @@ type User = {
   following: number;
   desc: string;
 };
-
 async function getProfile(username: string): Promise<User> {
-  const res = await fetch(`https://api.github.com/users/${username}`);
+  const res = await fetch(`https://api.github.com/users/${username}`,{
+    method: "GET",
+    headers
+  });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   const data = (await res.json()) as GithubApiUser;
