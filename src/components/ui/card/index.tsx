@@ -1,5 +1,7 @@
 import styles from  "./styles/styles.module.css"
 import icon from "../../../../public/cs.png"
+import { useState, useEffect } from "react"
+import { CardOpenComponent } from "./components/card/index";
 type Props = {
     imgUrl: string;
     title: string;
@@ -12,6 +14,13 @@ type Props = {
 }
 
 export function Card({imgUrl, title, desc, itens, check, demoUrl, codeurl, cs} : Props) {
+
+    const [card, setOpencard] = useState(false)
+    
+    const OpenCard = () => {
+        setOpencard((previousState) => !previousState)
+    }
+
     return (
         <div className={styles.container}>
             <div className={styles.card}>
@@ -36,10 +45,12 @@ export function Card({imgUrl, title, desc, itens, check, demoUrl, codeurl, cs} :
                     <div className={styles.btnDisplay}>
                         <a className={styles.ld} href={demoUrl[0]} target="_blank">{demoUrl[1]}</a>
                         <a className={styles.vc} href={codeurl[0]} target="_blank">{codeurl[1]}</a>
-                        <a className={styles.cs}href={cs[0]}><img className={styles.btnimg} src={icon} alt="cs" />{cs[1]}</a>
+                        <button className={styles.cs} onClick={OpenCard}><img className={styles.btnimg} src={icon} alt="cs" />{cs[1]}</button>
                     </div>
                 </div>
             </div>
+
+            {card && <CardOpenComponent />}
         </div>
     )
 }

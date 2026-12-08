@@ -1,6 +1,6 @@
-@import "./tokens.css";
 
 .footer {
+  /* e eu me lembro onde botei essa merda (globla tokens)*/
   background-image: var(--background-image-footer);
   background-size: cover;
   background-position: center;

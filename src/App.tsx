@@ -9,6 +9,7 @@ import {Footer} from './components/layout/footer/index'
 import {Contact} from './components/layout/contact/index'
 import {Resume} from './components/layout/resume/index'
 import {Skils} from './components/layout/skills/index'
+import { GlobalTokens } from "./global-tokens";
 
 export function App() {
   const [lang, setLang] = useState<Lang>("pt-BR");
@@ -31,6 +32,7 @@ export function App() {
       <Contact lang={lang}/>
       <Footer />
       <SmoothScroll />
+      <GlobalTokens />
     </div>
   )
 }

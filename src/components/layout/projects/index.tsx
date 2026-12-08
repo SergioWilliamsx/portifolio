@@ -6,6 +6,7 @@ import pp from "../../../../public/pp.png"
 export function Projects({ lang }: { lang: Lang }){
     const nav = dict[lang].nav;
     const p1 = dict[lang].gs;
+
     return (
     <div id={dict["en"].nav[0]} className={styles.container}>
         <h1 className={styles.h1}>{nav[0]}</h1>

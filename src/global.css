@@ -6,15 +6,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-[data-theme="dark"] {
-  --background-image: url("/darkbg1.jpg");
-}
-
-[data-theme="light"] {
-  --background-image: url("/bg1.png");
-}
-
-
 * {
   margin: 0;
   padding: 0;
